@@ -4,6 +4,10 @@
 [core]
 	editor = vim
 	# excludesfile = /Users/mfoss/.gitignore_global
+[alias "brd"]
+	command = branch -d
+[alias "brD"]
+	command = branch -D
 [alias]
 	c = commit
 	p = pull
@@ -12,8 +16,6 @@
 	cob = checkout -b
 	br = branch
 	brc = rev-parse --abbrev-ref HEAD
-	brd = branch -d
-	brD = branch -D
 	brdr = !git push :$(git rev-parse --abbrev-ref HEAD) && git branch --unset-upstream $(git rev-parse --abbrev-ref HEAD)
 	brname = rev-parse --abbrev-ref HEAD
 	wip = !git add -A && git commit -m \"WIP\"
