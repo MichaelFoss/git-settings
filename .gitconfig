@@ -43,5 +43,6 @@
 	wut = diff HEAD^ --stat
 	wat = diff HEAD^ --stat
 	review = "!f() { set -o pipefail; git log --reverse --format=fuller --stat --patch --binary \"${1:-main}..HEAD\" | pbcopy && echo \"Copied commit-by-commit review of ${1:-main}..HEAD to clipboard\"; }; f"
+	wt = worktree
 [pager]
 	branch = false
