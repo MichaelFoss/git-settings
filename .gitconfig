@@ -39,6 +39,7 @@
 	msg = log -1 --pretty=%B
 	push1 = !git push -u origin $(git rev-parse --abbrev-ref HEAD)
 	pushf = push --force
+	nuke = clean -xfd
 	what = diff HEAD^ --stat
 	wut = diff HEAD^ --stat
 	wat = diff HEAD^ --stat
