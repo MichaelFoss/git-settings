@@ -40,6 +40,7 @@
 	push1 = !git push -u origin $(git rev-parse --abbrev-ref HEAD)
 	pushf = push --force
 	nuke = clean -xfd
+	copy1 = "!git show --format= --binary HEAD | pbcopy && echo 'Copied last commit diff to clipboard'"
 	what = diff HEAD^ --stat
 	wut = diff HEAD^ --stat
 	wat = diff HEAD^ --stat
