@@ -39,5 +39,9 @@
 	msg = log -1 --pretty=%B
 	push1 = !git push -u origin $(git rev-parse --abbrev-ref HEAD)
 	pushf = push --force
+	what = diff HEAD^ --stat
+	wut = diff HEAD^ --stat
+	wat = diff HEAD^ --stat
+	review = "!f() { set -o pipefail; git log --reverse --format=fuller --stat --patch --binary \"${1:-main}..HEAD\" | pbcopy && echo \"Copied commit-by-commit review of ${1:-main}..HEAD to clipboard\"; }; f"
 [pager]
 	branch = false
