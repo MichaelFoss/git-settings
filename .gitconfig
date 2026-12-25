@@ -40,6 +40,7 @@
 	push1 = !git push -u origin $(git rev-parse --abbrev-ref HEAD)
 	pushf = push --force
 	nuke = clean -xfd
+	copy = "!f() { idx=$(mktemp); git_index=$(git rev-parse --git-path index) || exit 1; cp \"$git_index\" \"$idx\" || exit 1; git add -A || { rm \"$idx\"; exit 1; }; (git diff --stat --cached HEAD; echo; git diff --binary --cached HEAD) | pbcopy; status=$?; cp \"$idx\" \"$git_index\"; rm \"$idx\"; [ $status -eq 0 ] && echo 'Copied diff to clipboard'; return $status; }; f"
 	copy1 = "!git show --format= --binary HEAD | pbcopy && echo 'Copied last commit diff to clipboard'"
 	what = diff HEAD^ --stat
 	wut = diff HEAD^ --stat
